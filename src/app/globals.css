@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #091526;
+    color: #0f172a;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+}
+
+/* Fondo nocturno vibrante de Nochebuena */
+.fondo-nochebuena {
+  background-color: #091526;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 84% 28%, rgba(239, 68, 68, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #091526 0%, #0f203b 52%, #152c4e 100%);
+}
+
+/* Resplandor dorado para el título principal */
+.titulo-resplandor-dorado {
+  text-shadow:
+    0 0 18px rgba(250, 204, 21, 0.65),
+    0 0 38px rgba(234, 179, 8, 0.35),
+    0 2px 6px rgba(9, 21, 38, 0.75);
+}
+
+/* Franja decorativa estilo bastón de caramelo en la parte superior de las tarjetas */
+.franja-baston {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0px,
+    #dc2626 12px,
+    #ffffff 12px,
+    #ffffff 24px
+  );
+}
+
+/* Borde tipo correo aéreo navideño (rojo, verde y dorado) */
+.borde-correo-aereo-navidad {
+  padding: 12px;
+  border-radius: 18px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0px,
+    #dc2626 12px,
+    #ffffff 12px,
+    #ffffff 19px,
+    #15803d 19px,
+    #15803d 31px,
+    #ffffff 31px,
+    #ffffff 38px,
+    #eab308 38px,
+    #eab308 50px,
+    #ffffff 50px,
+    #ffffff 57px
+  );
+}
+
+/* Borde dentado para la estampilla de Rodolfo */
+.estampilla-postal {
+  padding: 5px;
+  background-color: #ffffff;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle at 4.5px 4.5px, transparent 2.3px, #000 2.8px) 0 0 / 9px 9px round;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle at 4.5px 4.5px, transparent 2.3px, #000 2.8px) 0 0 / 9px 9px round;
+}
+
+/* Papel limpio marfil-blanco para el interior de la postal */
+.papel-postal-interior {
+  background-color: #fffef9;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 31px,
+    rgba(21, 44, 78, 0.06) 31px,
+    rgba(21, 44, 78, 0.06) 32px
+  );
+}
+
+/* Nieve sutil en CSS puro acelerada por GPU */
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--deriva, 14px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--deriva, 14px) * -0.6), 108vh, 0);
+  }
+}
+
+@keyframes brillo-luz {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.capa-nieve {
+  contain: strict;
+}
+
+.copo-nieve {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(224, 242, 254, 0.72) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  will-change: transform;
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.luz-navidad {
+  animation: brillo-luz 3.2s ease-in-out infinite;
+}
+
+.luz-navidad-alt {
+  animation: brillo-luz 3.2s ease-in-out 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa-nieve {
+    display: none;
+  }
+
+  .luz-navidad,
+  .luz-navidad-alt {
+    animation: none;
+  }
+}
